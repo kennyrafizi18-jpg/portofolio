@@ -1,0 +1,134 @@
+<!doctype html>
+<html lang="id"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Math Combin Keny</title>
+<link rel="manifest" href="manifest.webmanifest"><meta name="theme-color" content="#2d5c43"><link rel="icon" href="icon.svg">
+<meta name="claude:search" content="Bank ribuan soal latihan kombinatorik olimpiade matematika dengan rating Elo seperti catur. Pengguna menjawab soal, rating naik atau turun, dan bisa menelusuri soal per tema dan tingkat.">
+<link href="https://fonts.googleapis.com/css2?family=Literata:opsz,wght@7..72,400;7..72,600;7..72,800&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#f1f4f0;--card:#fbfcfa;--ink:#16211b;--mute:#566259;--line:#c5cec6;--green:#2d5c43;--on:#fff;--bad:#9c2f2f;color-scheme:light;box-sizing:border-box;padding:env(safe-area-inset-top,0) 0 env(safe-area-inset-bottom,0)}
+@media(prefers-color-scheme:dark){:root:not([data-theme=light]){--bg:#121a15;--card:#19231d;--ink:#e6ede7;--mute:#9fada2;--line:#344238;--green:#8cc3a3;--on:#10201a;--bad:#ee9a92;color-scheme:dark}}
+:root[data-theme=dark]{--bg:#121a15;--card:#19231d;--ink:#e6ede7;--mute:#9fada2;--line:#344238;--green:#8cc3a3;--on:#10201a;--bad:#ee9a92;color-scheme:dark}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.65 Literata,Georgia,serif}
+main{max-width:680px;margin:auto;padding:20px 18px 60px}
+header{display:flex;justify-content:space-between;align-items:end;gap:12px;border-bottom:3px double var(--ink);padding-bottom:12px}
+h1{font-size:1.35rem;line-height:1.2;margin:0;font-weight:800}
+#elo{font-size:2.6rem;font-weight:800;line-height:1;font-variant-numeric:tabular-nums}
+.r{text-align:right}small,.m{color:var(--mute);font-size:.82rem}
+nav{display:flex;gap:20px;margin:12px 0 22px}
+nav button{all:unset;cursor:pointer;padding:2px 0;border-bottom:3px solid transparent}
+nav button[aria-pressed=true]{border-color:var(--green);font-weight:600}
+button:focus-visible,input:focus-visible,select:focus-visible{outline:3px solid var(--green);outline-offset:2px}
+.q{background:var(--card);border:1px solid var(--line);border-left:8px solid var(--green);padding:18px;font-size:1.12rem}
+math{font-size:1.08em}
+input,select,.b{max-width:100%;font:inherit;padding:9px 12px;border:1px solid var(--line);border-radius:3px;background:var(--card);color:var(--ink);min-width:0}
+.b{cursor:pointer}.p{background:var(--green);color:var(--on);border-color:var(--green);font-weight:600}
+.row{display:flex;flex-wrap:wrap;gap:8px;margin:14px 0}.row input{flex:1 1 180px}
+.ok{color:var(--green);font-weight:600}.no{color:var(--bad);font-weight:600}
+.big{overflow-wrap:anywhere}
+ol{list-style:none;padding:0;margin:0}li button{all:unset;display:flex;justify-content:space-between;gap:12px;width:100%;padding:11px 0;border-bottom:1px solid var(--line);cursor:pointer}
+table{width:100%;border-collapse:collapse;font-variant-numeric:tabular-nums}td{padding:6px 4px;border-bottom:1px solid var(--line)}
+</style></head><body><main>
+<header><div><h1>Math Combin Keny</h1><small id="total"></small></div><div class="r"><div id="elo"></div><small id="title"></small></div></header>
+<nav><button data-v="play">Latihan</button><button data-v="bank">Bank soal</button><button data-v="log">Catatan rating</button></nav>
+<div id="view"></div>
+</main>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/KaTeX/0.16.9/katex.min.js"></script>
+<script>
+const B=BigInt,F=n=>{let r=1n;for(let i=2;i<=n;i++)r*=B(i);return r},C=(n,k)=>{if(k<0||n<0||k>n)return 0n;let r=1n;for(let i=1;i<=k;i++)r=r*B(n-k+i)/B(i);return r},P=(b,e)=>B(b)**B(e),g=(a,b)=>b?g(b,a%b):a;
+const R=(a,b,s=1)=>{const o=[];for(let i=a;i<=b;i+=s)o.push(i);return o};
+const X=(...a)=>a.reduce((p,l)=>p.flatMap(x=>l.map(y=>[...x,y])),[[]]);
+const D=n=>{let a=1n,b=0n;if(!n)return a;for(let i=2;i<=n;i++)[a,b]=[b,B(i-1)*(a+b)];return b};
+const sur=(n,k)=>{let s=0n;for(let i=0;i<=k;i++)s+=(i%2?-1n:1n)*C(k,i)*P(k-i,n);return s};
+const T=[];
+// [tema, rating dasar, bobot, parameter, teks, jawaban]
+const add=(t,base,w,ps,q,a)=>ps.forEach(p=>T.push({t,p,q,a,r:Math.round(base+w(...p))}));
+add("Rekursi",1050,n=>n*12,X(R(4,60)),n=>`Berapa banyak barisan biner dengan panjang $${n}$ yang tidak memuat dua angka $1$ berurutan?`,n=>{let a=1n,b=2n;for(let i=1;i<n;i++)[a,b]=[b,a+b];return b});
+add("Rekursi",1100,n=>n*14,X(R(4,45)),n=>`Sebuah tangga memiliki $${n}$ anak tangga. Sekali melangkah boleh naik $1$, $2$, atau $3$ anak tangga. Berapa banyak cara mencapai puncak?`,n=>{let a=[1n,1n,2n];for(let i=3;i<=n;i++)a.push(a[i-1]+a[i-2]+a[i-3]);return a[n]});
+add("Pemilihan",1150,(n,k)=>n*6+k*40,X(R(10,40),R(2,5)),(n,k)=>`Berapa banyak himpunan bagian $${k}$ anggota dari $\\{1,2,\\dots,${n}\\}$ yang tidak memuat dua bilangan berurutan?`,(n,k)=>C(n-k+1,k));
+add("Pemilihan",1400,(n,k)=>n*6+k*45,X(R(10,40),R(3,5)),(n,k)=>`Sebanyak $${n}$ orang duduk melingkar. Berapa cara memilih $${k}$ orang tanpa ada dua yang bersebelahan?`,(n,k)=>B(n)*C(n-k,k)/B(n-k));
+add("Bintang dan garis",900,(n,k)=>n*5+k*40,X(R(5,30),R(3,6)),(n,k)=>`Tentukan banyaknya solusi bilangan bulat tak negatif dari $$x_1+x_2+\\cdots+x_{${k}}=${n}.$$`,(n,k)=>C(n+k-1,k-1));
+add("Inklusi-eksklusi",1550,(n,k,m)=>n*7+k*50-m*5,X(R(10,28),R(3,5),R(4,9)).filter(([n,k,m])=>n<k*m-1&&n>m),(n,k,m)=>`Berapa banyak solusi bulat dari $x_1+\\cdots+x_{${k}}=${n}$ dengan $0\\le x_i\\le ${m}$?`,(n,k,m)=>{let s=0n;for(let i=0;i<=k&&i*(m+1)<=n;i++)s+=(i%2?-1n:1n)*C(k,i)*C(n-i*(m+1)+k-1,k-1);return s});
+add("Lintasan kisi",800,(a,b)=>(a+b)*14,X(R(3,16),R(3,16)),(a,b)=>`Berapa banyak lintasan terpendek dari $(0,0)$ ke $(${a},${b})$ jika setiap langkah hanya ke kanan atau ke atas sejauh $1$ satuan?`,(a,b)=>C(a+b,a));
+add("Lintasan kisi",1250,(a,b,c)=>(a+b)*14+c*10,X(R(6,13),R(6,13),R(2,4)),(a,b,c)=>`Berapa banyak lintasan terpendek (kanan/atas) dari $(0,0)$ ke $(${a},${b})$ yang **tidak** melalui titik $(${c},${c+1})$?`,(a,b,c)=>C(a+b,a)-C(2*c+1,c)*C(a+b-2*c-1,a-c));
+add("Catalan",1500,(a,b)=>(a+b)*12,X(R(5,24),R(3,16)).filter(([a,b])=>a>=b),(a,b)=>`Dalam pemilihan, A memperoleh $${a}$ suara dan B memperoleh $${b}$ suara. Berapa banyak urutan penghitungan sehingga B tidak pernah unggul atas A?`,(a,b)=>C(a+b,b)-C(a+b,b-1));
+add("Permutasi",1450,(n,k)=>n*30+k*25,X(R(4,20),R(0,4)).filter(([n,k])=>n-k>2),(n,k)=>`Berapa banyak permutasi dari $\\{1,\\dots,${n}\\}$ yang memiliki tepat $${k}$ titik tetap?`,(n,k)=>C(n,k)*D(n-k));
+add("Permutasi",1000,n=>n*25,X(R(4,30)),n=>`Sebanyak $${n}$ orang duduk mengelilingi meja bundar (rotasi dianggap sama). Berapa susunan agar Ani dan Budi tidak bersebelahan?`,n=>F(n-1)-2n*F(n-2));
+add("Inklusi-eksklusi",1500,(n,k)=>n*30+k*50,X(R(5,18),R(3,5)),(n,k)=>`Berapa cara membagikan $${n}$ hadiah berbeda kepada $${k}$ anak sehingga setiap anak mendapat minimal satu?`,sur);
+add("Partisi",1600,(n,k)=>n*30+k*40,X(R(6,20),R(3,5)),(n,k)=>`Berapa cara mempartisi himpunan $${n}$ unsur menjadi $${k}$ himpunan bagian tak kosong yang tidak berlabel?`,(n,k)=>sur(n,k)/F(k));
+add("Simetri",1750,(n,k)=>n*30+k*30,X(R(4,20),R(2,5)),(n,k)=>`Sebuah gelang memiliki $${n}$ manik melingkar, masing-masing diberi satu dari $${k}$ warna. Dua gelang dianggap sama jika dapat diperoleh lewat **rotasi** (tanpa dibalik). Berapa gelang berbeda?`,(n,k)=>{let s=0n;for(let i=0;i<n;i++)s+=P(k,g(n,i));return s/B(n)});
+add("Pewarnaan",1350,(n,k)=>n*25+k*20,X(R(4,20),R(3,7)),(n,k)=>`Titik-titik segi-$${n}$ diwarnai dengan $${k}$ warna sehingga titik yang bertetangga berbeda warna. Titik-titik berlabel. Berapa banyak pewarnaan?`,(n,k)=>P(k-1,n)+(n%2?-1n:1n)*B(k-1));
+add("Geometri",1200,n=>n*12,X(R(6,50)),n=>`Pada segi-$${n}$ konveks, tidak ada tiga diagonal yang berpotongan di satu titik dalam. Berapa banyak titik potong diagonal di dalamnya?`,n=>C(n,4));
+add("Geometri",1300,n=>n*10,X(R(7,60)),n=>`Berapa banyak segitiga dari titik sudut segi-$${n}$ beraturan yang tidak memakai satu pun sisi segi-$${n}$ tersebut?`,n=>B(n*(n-4)*(n-5)/6));
+add("Geometri",1450,n=>n*12,X(R(5,45)),n=>`$${n}$ titik pada lingkaran dihubungkan berpasangan oleh tali busur, tanpa tiga tali busur bertemu di satu titik dalam. Menjadi berapa daerah lingkaran terbagi?`,n=>C(n,4)+C(n,2)+1n);
+add("Sangkar merpati",600,(c,k)=>c*15+k*8,X(R(3,12),R(3,20)),(c,k)=>`Sebuah kotak berisi banyak bola dengan $${c}$ warna. Berapa bola minimal yang harus diambil agar pasti ada $${k}$ bola berwarna sama?`,(c,k)=>B(c*(k-1)+1));
+add("Himpunan",1400,n=>n*30,X(R(3,30)),n=>`Berapa banyak pasangan **tak terurut** $\\{A,B\\}$ himpunan bagian tak kosong dan saling lepas dari $\\{1,\\dots,${n}\\}$?`,n=>(P(3,n)-P(2,n+1)+1n)/2n);
+add("Himpunan",1250,n=>n*20,X(R(4,40)),n=>`Untuk setiap himpunan bagian dari $\\{1,\\dots,${n}\\}$, hitung jumlah anggotanya. Berapa total semua jumlah tersebut?`,n=>B(n*(n+1)/2)*P(2,n-1));
+add("Inklusi-eksklusi",950,(N,s)=>N/8+s*60,X(R(100,2000,50),R(0,3)),(N,s)=>{const[a,b,c]=S[s];return`Berapa banyak bilangan dari $1$ sampai $${N}$ yang tidak habis dibagi $${a}$, $${b}$, maupun $${c}$?`},(N,s)=>{const[a,b,c]=S[s],f=d=>Math.floor(N/d);return B(N-f(a)-f(b)-f(c)+f(a*b)+f(a*c)+f(b*c)-f(a*b*c))});
+const S=[[2,3,5],[2,3,7],[3,5,7],[2,5,11]];
+add("Geometri",750,(a,b)=>(a+b)*12,X(R(3,20),R(3,20)).filter(([a,b])=>a<=b),(a,b)=>`Berapa banyak persegi panjang (termasuk persegi) pada papan berpetak berukuran $${a}\\times ${b}$?`,(a,b)=>C(a+1,2)*C(b+1,2));
+T.forEach(x=>x.r=Math.min(x.r,1990));
+const I="Adaptasi IMO",K="Kombinatorika lanjut";
+add(I,2150,()=>0,[[2013]],y=>`(IMO ${y}) Ada $2013$ titik merah dan $2014$ titik biru, tanpa tiga titik segaris. Berapa minimum banyaknya garis yang selalu cukup agar tidak ada daerah yang memuat dua warna?`,()=>2013n);
+add(I,2200,n=>n*3,X(R(5,80)),n=>`(IMO 2014, diperumum) Pada papan $${n}\\times ${n}$ diletakkan $${n}$ benteng, tepat satu di tiap baris dan kolom. Tentukan $k$ terbesar sehingga pasti selalu ada persegi $k\\times k$ tanpa benteng.`,n=>{let k=0;while((k+1)**2<=n-1)k++;return B(k)});
+add(I,2250,()=>0,[[20]],n=>`(IMO 2018) Pada petak $${n}\\times ${n}$, Amy dan Ben bergantian mengisi petak kosong, Amy mulai. Batu merah Amy tidak boleh berjarak $\\sqrt5$ satu sama lain; batu biru Ben bebas. Permainan berhenti saat Amy tidak bisa melangkah. Berapa $K$ terbesar batu merah yang pasti bisa dipasang Amy?`,()=>100n);
+add(I,2100,n=>n*3,X(R(3,60).filter(n=>n%4===0||n%4===3)),n=>`(IMO 2019, diperumum) Ada $${n}$ koin berjajar, masing-masing H atau T. Jika ada $k>0$ koin H, balik koin ke-$k$; ulangi sampai semua T. Berapa rata-rata banyak langkah atas semua $2^{${n}}$ keadaan awal?`,n=>B(n*(n+1)/4));
+add(I,2300,n=>n*4,X(R(3,50)),n=>`(IMO 2020, diperumum) Di lereng gunung ada $${n}^2$ stasiun dengan ketinggian berbeda. Perusahaan A dan B masing-masing punya $k$ kereta gantung naik; titik awal berbeda, titik akhir berbeda, dan urutan ketinggian awal sama dengan urutan akhir. Tentukan $k$ terkecil yang menjamin ada dua stasiun terhubung oleh kedua perusahaan.`,n=>B(n*n-n+1));
+add(I,2500,n=>n*4,X(R(3,40)),n=>`(IMO 2022, diperumum) Petak $${n}\\times ${n}$ diisi $1$ sampai $${n*n}$. Lintasan menanjak mulai di lembah (petak yang semua tetangga sisinya lebih besar) lalu bergerak ke tetangga sisi yang nilainya terus naik. Berapa minimum banyaknya lintasan menanjak?`,n=>B(2*n*n-2*n+1));
+add(I,2200,n=>n/10,X(R(5,300)),n=>`(IMO 2023, diperumum) Segitiga berisi $${n}$ baris lingkaran, baris ke-$i$ berisi $i$ lingkaran dengan tepat satu merah. Lintasan turun dari puncak ke dasar, tiap langkah ke salah satu dari dua lingkaran di bawahnya. Tentukan $k$ terbesar sehingga selalu ada lintasan yang melewati minimal $k$ lingkaran merah.`,n=>B(n.toString(2).length));
+add(I,2400,()=>0,[[2024]],y=>`(IMO ${y}) Papan $2024\\times2023$ menyembunyikan $2022$ monster: satu di tiap baris kecuali baris pertama dan terakhir, maksimal satu per kolom. Turbo berulang kali mencoba berjalan dari baris pertama ke baris terakhir lewat petak bertetangga sisi; bertemu monster berarti mengulang, tetapi posisinya diingat. Berapa minimum percobaan yang menjamin berhasil?`,()=>3n);
+add(I,2550,k=>k*3,X(R(3,45)),k=>`(IMO 2025, diperumum) Pada petak $${k*k}\\times ${k*k}$ dipasang ubin persegi panjang tanpa tumpang tindih sehingga tiap baris dan kolom memiliki tepat satu petak kosong. Berapa minimum banyaknya ubin?`,k=>B(k*k+2*k-3));
+add(K,2150,(p,m)=>p*10+m*5,X([3,5,7,11,13],R(2,14)),(p,m)=>`Berapa banyak himpunan bagian dari $\\{1,\\dots,${p*m}\\}$ (termasuk kosong) yang jumlah anggotanya habis dibagi $${p}$?`,(p,m)=>(P(2,p*m)+B(p-1)*P(2,m))/B(p));
+add(K,2200,p=>p*4,X([3,5,7,11,13,17,19,23,29,31,37,41,43,47]),p=>`Berapa banyak himpunan bagian $${p}$ anggota dari $\\{1,\\dots,${2*p}\\}$ yang jumlahnya habis dibagi $${p}$?`,p=>(C(2*p,p)-2n)/B(p)+2n);
+add(K,2050,(m,n)=>(m+n)*10,X(R(3,14),R(3,14)),(m,n)=>`Tentukan banyaknya pohon rentang dari graf bipartit lengkap $K_{${m},${n}}$.`,(m,n)=>P(m,n-1)*P(n,m-1));
+add(K,2150,(n,k)=>n*12+k*10,X(R(6,20),R(2,5)),(n,k)=>`Berapa banyak pohon berlabel dengan $${n}$ titik yang memiliki tepat $${k}$ daun?`,(n,k)=>F(n)/F(k)*sur(n-2,n-k)/F(n-k));
+add(K,2300,n=>n*8,X(R(5,30)),n=>`Berapa banyak permutasi $\\sigma$ dari $\\{1,\\dots,${n}\\}$ dengan $\\sigma(i)\\ne i$ dan $\\sigma(i)\\not\\equiv i+1 \\pmod{${n}}$ untuk setiap $i$?`,n=>{let s=0n;for(let k=0;k<=n;k++)s+=(k%2?-1n:1n)*B(2*n)*C(2*n-k,k)*F(n-k)/B(2*n-k);return s});
+add(K,2100,n=>n*10,X(R(5,30)),n=>`Berapa banyak permutasi $a_1,\\dots,a_{${n}}$ dari $1$ sampai $${n}$ dengan pola $a_1<a_2>a_3<a_4>\\cdots$?`,n=>{let a=[1n];for(let i=1;i<=n;i++){const b=[0n];for(let j=1;j<=i;j++)b.push(b[j-1]+a[i-j]);a=b}return a[n]});
+add(K,2250,n=>n*8,X(R(3,25)),n=>`Berapa banyak cara mengisi tabel $3\\times ${n}$ dengan $1$ sampai $${3*n}$ sehingga setiap baris dan kolom naik?`,n=>2n*F(3*n)/(F(n)*F(n+1)*F(n+2)));
+add(K,2300,(a,b,c)=>(a+b+c)*12,X(R(2,8),R(2,8),R(2,8)).filter(([a,b,c])=>a<=b&&b<=c),(a,b,c)=>`Berapa banyak partisi bidang yang muat dalam kotak $${a}\\times ${b}\\times ${c}$?`,(a,b,c)=>{let u=1n,d=1n;for(let i=1;i<=a;i++)for(let j=1;j<=b;j++)for(let k=1;k<=c;k++){u*=B(i+j+k-1);d*=B(i+j+k-2)}return u/d});
+T.forEach((x,i)=>x.id=i+1);
+
+const $=s=>document.querySelector(s);
+const tex=s=>s.replace(/\$\$(.+?)\$\$|\$(.+?)\$/g,(m,d,i)=>{try{return katex.renderToString(d||i,{output:"mathml",displayMode:!!d})}catch(e){return d||i}}).replace(/\*\*(.+?)\*\*/g,"<b>$1</b>");
+let st={elo:2000,done:{},log:[]};
+let db,canSave=false;
+const idb=r=>new Promise((ok,no)=>{r.onsuccess=()=>ok(r.result);r.onerror=()=>no(r.error)});
+const store=m=>db.transaction("data",m).objectStore("data");
+const fail=()=>alert("Penyimpanan gagal. Segera ekspor cadangan.");
+const save=()=>{if(!canSave)return;try{const t=db.transaction("data","readwrite");t.objectStore("data").put(st,"state");t.onabort=fail}catch(e){fail()}};
+async function load(){try{const o=indexedDB.open("mathcombin",1);o.onupgradeneeded=()=>o.result.createObjectStore("data");db=await idb(o);st=await idb(store("readonly").get("state"))||st;canSave=true;navigator.storage?.persist?.()}catch(e){alert("Data tidak bisa dibaca. Hasil sesi ini tidak akan disimpan.")}}
+function backup(v){v.insertAdjacentHTML("beforeend",`<div class="row"><button class="b p" id="ex">Ekspor cadangan</button></div><label class="m">Impor cadangan (menimpa data sekarang): <input type="file" id="im" accept=".json"></label>`);
+$("#ex").onclick=()=>{const a=document.createElement("a");a.href=URL.createObjectURL(new Blob([JSON.stringify(st)],{type:"application/json"}));a.download="math-combin-cadangan.json";a.click()};
+$("#im").onchange=async e=>{try{const d=JSON.parse(await e.target.files[0].text());if(!Number.isFinite(d.elo)||!d.done||!Array.isArray(d.log))throw 0;st=d;save();pick();render()}catch(x){alert("File cadangan tidak valid.")}}}
+const rank=r=>r<1000?"Pemula":r<1300?"Tingkat kota":r<1600?"Tingkat provinsi":r<1900?"Tingkat nasional":r<2200?"Master":"Grandmaster";
+const head=()=>{$("#elo").textContent=st.elo;$("#title").textContent=rank(st.elo)};
+let cur,view="play",filt={t:"",l:"",s:"",min:"",max:"",so:"up",page:0},note="";
+if(!st.rd)st.rd=Math.max(60,350*0.9**Object.keys(st.done).length);
+const LV=[["Dasar","setara seleksi sekolah",0],["Menengah","setara OSN-K (kabupaten/kota)",1100],["Lanjut","setara OSN-P (provinsi)",1450],["Sulit","setara isian OSN nasional",1750],["Internasional","adaptasi IMO dan setara (perkiraan)",2000]];
+const lv=r=>LV.reduce((a,x,i)=>r>=x[2]?i:a,0),lvText=r=>LV[lv(r)][0]+", "+LV[lv(r)][1];
+const match=x=>(!filt.t||x.t===filt.t)&&(filt.l===""||lv(x.r)==filt.l)&&(filt.s===""||(st.done[x.id]||0)==filt.s)&&(filt.min===""||x.r>=+filt.min)&&(filt.max===""||x.r<=+filt.max);
+const opts=(o,v)=>o.map(([a,b])=>`<option value="${a}" ${String(a)===v?"selected":""}>${b}</option>`).join("");
+const more=()=>`<div class="row"><select id="fs" aria-label="Status">${opts([["","Semua status"],[0,"Belum dikerjakan"],[1,"Sudah benar"],[2,"Pernah salah"]],filt.s)}</select><select id="so" aria-label="Urutan bank soal">${opts([["up","Termudah dulu"],["down","Tersulit dulu"],["near","Terdekat dengan Elo saya"]],filt.so)}</select></div><div class="row"><input id="min" type="number" placeholder="Rating min" aria-label="Rating minimal" value="${filt.min}"><input id="max" type="number" placeholder="Rating maks" aria-label="Rating maksimal" value="${filt.max}"></div>`;
+const filters=()=>`<div class="row"><select id="ft" aria-label="Tema"><option value="">Semua tema</option>${[...new Set(T.map(x=>x.t))].map(t=>`<option ${t===filt.t?"selected":""}>${t}</option>`).join("")}</select><select id="fl" aria-label="Tingkat lomba"><option value="">Semua tingkat</option>${LV.map((x,i)=>`<option value="${i}" ${filt.l===String(i)?"selected":""}>${x[0]}: ${x[1]}</option>`).join("")}</select></div>`;
+function bind(){$("#view").querySelector(".row").insertAdjacentHTML("afterend",more());const ids={t:"ft",l:"fl",s:"fs",so:"so",min:"min",max:"max"};const f=()=>{for(const k in ids)filt[k]=$("#"+ids[k]).value;filt.page=0;note="";if(!T.some(match)){Object.assign(filt,{l:"",s:"",min:"",max:""});note="Tidak ada soal yang cocok, jadi filter tingkat, status, dan rating dikosongkan."}if(view==="play")pick();render()};Object.values(ids).forEach(i=>$("#"+i).onchange=f)}
+function reset(v){v.insertAdjacentHTML("beforeend",`<p class="m">Mulai ulang (catatan dan status terhapus). Pilih rating awal:</p><div class="row">${[1200,1600,2000].map(r=>`<button class="b" data-r="${r}">${r}</button>`).join("")}</div>`);v.querySelectorAll("[data-r]").forEach(b=>b.onclick=()=>{if(!b.dataset.ok){b.dataset.ok=1;b.textContent="Yakin "+b.dataset.r+"?";return}st={elo:+b.dataset.r,done:{},log:[]};save();pick();render()})}
+function pick(){let p=T.filter(x=>match(x)&&!st.done[x.id]&&x!==cur);if(!p.length)p=T.filter(match);let w=100,c=[];while(!c.length){c=p.filter(x=>Math.abs(x.r-st.elo)<=w);w+=100}cur=c[Math.random()*c.length|0]}
+const chance=()=>1/(1+10**((cur.r-st.elo)/400)),kf=()=>Math.min(32,Math.max(12,32-(st.elo-1200)/50)),delta=w=>Math.round(kf()*(w-chance()))||(w?1:-1);
+function finish(win){const d=delta(win),rated=!st.done[cur.id];
+if(rated){st.elo=Math.max(100,st.elo+d);st.done[cur.id]=win?1:2;st.log.unshift([cur.id,win,d,st.elo]);st.log=st.log.slice(0,100);save();head()}
+$("#res").innerHTML=`<p class="${win?"ok":"no"}">${win?"Benar.":"Jawabannya:"} ${rated?`Rating ${d>=0?"+":""}${d}`:"Soal ulangan, rating tetap."}</p><p class="big">${tex("$"+cur.a(...cur.p)+"$")}</p><button class="b p" id="next">Soal berikutnya</button>`;
+$("#form").hidden=true;$("#next").onclick=()=>{pick();render()}}
+function render(){head();document.querySelectorAll("nav button").forEach(b=>b.setAttribute("aria-pressed",b.dataset.v===view));const v=$("#view");
+if(view==="play"){v.innerHTML=`${filters()}<p class="m">${note}</p><p class="m">Soal #${cur.id}, ${cur.t}, rating ${cur.r}${st.done[cur.id]?" (sudah pernah)":""}<br>Tingkat: ${lvText(cur.r)}</p><div class="q">${tex(cur.q(...cur.p))}</div><p class="m">${st.done[cur.id]?"Soal ulangan: rating tidak berubah.":`Peluang benar menurut Elo ${Math.round(chance()*100)}%. Benar +${delta(1)}, salah ${delta(0)}.`}</p><details class="m"><summary>Cara hitung</summary>${tex("$E=\\dfrac{1}{1+10^{(R_{soal}-R_{kamu})/400}}$, perubahan $=K(S-E)$")} dengan S bernilai 1 jika benar dan 0 jika salah. K = ${Math.round(kf())}; K turun dari 32 ke 12 saat Elo naik.</details><form id="form"><div class="row"><input id="ans" inputmode="numeric" autocomplete="off" aria-label="Jawaban" placeholder="Jawaban (bilangan bulat)"><button class="b p">Periksa jawaban</button></div><div class="row"><button type="button" class="b" id="give">Menyerah</button><button type="button" class="b" id="skip">Lewati</button></div><p class="m" id="msg">Satu kesempatan per soal. Melewati tidak mengubah rating.</p></form><div id="res" aria-live="polite"></div>`;
+$("#form").onsubmit=e=>{e.preventDefault();const s=$("#ans").value.replace(/[\s.,]/g,"");if(!/^\d+$/.test(s)){$("#msg").textContent="Masukkan angka saja, tanpa rumus.";return}finish(B(s)===cur.a(...cur.p)?1:0)};
+bind();$("#give").onclick=()=>finish(0);$("#skip").onclick=()=>{pick();render()}}
+else if(view==="bank"){const l=T.filter(match).sort((a,b)=>filt.so==="down"?b.r-a.r:filt.so==="near"?Math.abs(a.r-st.elo)-Math.abs(b.r-st.elo):a.r-b.r),n=Math.max(1,Math.ceil(l.length/15));filt.page=Math.min(Math.max(filt.page,0),n-1);
+v.innerHTML=`${filters()}<p class="m">${note}</p><p class="m">${l.length} soal, halaman ${filt.page+1} dari ${n}</p><ol>${l.slice(filt.page*15,filt.page*15+15).map(x=>`<li><button data-id="${x.id}"><span>#${x.id} ${x.t} ${["","✓","✗"][st.done[x.id]||0]}<br><small>${lvText(x.r)}</small></span><b>${x.r}</b></button></li>`).join("")}</ol><div class="row"><button class="b" id="pv">Sebelumnya</button><button class="b" id="nx">Berikutnya</button></div>`;
+bind();$("#pv").onclick=()=>{filt.page--;render()};$("#nx").onclick=()=>{filt.page++;render()};
+v.querySelectorAll("li button").forEach(b=>b.onclick=()=>{cur=T[b.dataset.id-1];view="play";render();scrollTo(0,0)})}
+else v.innerHTML=st.log.length?`<table>${st.log.map(([i,w,d,r])=>`<tr><td>#${i} ${T[i-1].t}</td><td class="${w?"ok":"no"}">${w?"Benar":"Salah"}</td><td>${d>=0?"+":""}${d}</td><td><b>${r}</b></td></tr>`).join("")}</table>`:`<p>Belum ada catatan. Jawab satu soal di tab Latihan.</p>`;if(view==="log"){reset(v);backup(v)}}
+document.querySelectorAll("nav button").forEach(b=>b.onclick=()=>{view=b.dataset.v;render()});
+$("#total").textContent=T.length.toLocaleString("id")+" soal latihan";
+load().then(()=>{pick();render()});
+if("serviceWorker" in navigator)navigator.serviceWorker.register("sw.js");
+</script></body></html>
